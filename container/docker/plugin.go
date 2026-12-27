@@ -23,6 +23,7 @@ import (
 
 	dclient "github.com/docker/docker/client"
 	"github.com/google/cadvisor/container"
+	"github.com/google/cadvisor/container/containerd"
 	"github.com/google/cadvisor/fs"
 	info "github.com/google/cadvisor/info/v1"
 )
@@ -45,6 +46,10 @@ type Options struct {
 	dockerClientOnce sync.Once
 	dockerClient     *dclient.Client
 	dockerClientErr  error
+
+	containerdClientOnce sync.Once
+	containerdClient     containerd.ContainerdClient
+	containerdClientErr  error
 
 	dockerRootDirOnce sync.Once
 	dockerRootDir     string
