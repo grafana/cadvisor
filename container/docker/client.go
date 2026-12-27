@@ -55,10 +55,12 @@ func (opts *Options) Client() (*dclient.Client, error) {
 }
 
 func (opts *Options) ContainerDClient() (containerd.ContainerdClient, error) {
-	cOpts := &containerd.Options{
-		ContainerdEndpoint:  opts.ContainerDEndpoint,
-		ContainerdNamespace: "moby",
-	}
-
-	return cOpts.Client(opts.ContainerDEndpoint, cOpts.ContainerdNamespace)
+	opts.containerdClientOnce.Do(func() {
+		cOpts := &containerd.Options{
+			ContainerdEndpoint:  opts.ContainerDEndpoint,
+			ContainerdNamespace: "moby",
+		}
+		opts.containerdClient, opts.containerdClientErr = cOpts.Client(opts.ContainerDEndpoint, cOpts.ContainerdNamespace)
+	})
+	return opts.containerdClient, opts.containerdClientErr
 }
